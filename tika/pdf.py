@@ -22,21 +22,4 @@ from tika import parser
 
 
 def text_from_pdf_pages(filename):
-    pages_txt = []
-
-    # Read PDF file
-    data = parser.from_file(filename, xmlContent=True)
-    xhtml_data = BeautifulSoup(data['content'])
-    for i, content in enumerate(xhtml_data.find_all('div', attrs={'class': 'page'})):
-        # Parse PDF data using TIKA (xml/html)
-        # It's faster and safer to create a new buffer than truncating it
-        # https://stackoverflow.com/questions/4330812/how-do-i-clear-a-stringio-object
-        _buffer = StringIO()
-        _buffer.write(str(content))
-        parsed_content = parser.from_buffer(_buffer.getvalue())
-
-        # Add pages
-        text = parsed_content['content'].strip()
-        pages_txt.append(text)
-
-    return pages_txt
+    pass

@@ -50,8 +50,7 @@ def auto_from_file(filename, destLang, serverEndpoint=ServerEndpoint, requestOpt
     :param serverEndpoint: Tika server end point (Optional)
     :return:
     '''
-    jsonOutput = doTranslate1(destLang, filename, serverEndpoint, requestOptions=requestOptions)
-    return jsonOutput[1]    
+    pass
 
 def auto_from_buffer(string, destLang, serverEndpoint=ServerEndpoint, requestOptions={}):
     '''
@@ -61,7 +60,5 @@ def auto_from_buffer(string, destLang, serverEndpoint=ServerEndpoint, requestOpt
     :param serverEndpoint: Tika server end point (Optional)
     :return:
     '''
-    status, response = callServer('put', ServerEndpoint, '/translate/all/'+Translator+'/'+destLang, 
-                                  string, {'Accept': 'text/plain'}, False, requestOptions=requestOptions)
-    return response
+    pass
 

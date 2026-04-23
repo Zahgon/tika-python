@@ -20,11 +20,11 @@ from .tika import getConfig
 
 
 def getParsers():
-    return getConfig('parsers')[1]
+    pass
 
 def getMimeTypes():
-    return getConfig('mime-types')[1]
+    pass
 
 def getDetectors():
-    return getConfig('detectors')[1]
+    pass
 

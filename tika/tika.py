@@ -292,8 +292,7 @@ def parse(option, urlOrPaths, serverEndpoint=ServerEndpoint, verbose=Verbose, ti
     :param services:
     :return:
     '''
-    return [parse1(option, path, serverEndpoint, verbose, tikaServerJar, responseMimeType, services)
-             for path in urlOrPaths]
+    pass
 
 def parse1(option, urlOrPath, serverEndpoint=ServerEndpoint, verbose=Verbose, tikaServerJar=TikaServerJar,
           responseMimeType='application/json',
@@ -691,24 +690,7 @@ def killServer():
     '''
     Kills the tika server started by the current execution instance
     '''
-    if(TikaServerProcess):
-        try:
-            os.killpg(os.getpgid(TikaServerProcess.pid), signal.SIGTERM)
-        except:
-            log.error("Failed to kill the current server session")
-        time.sleep(1)
-        # patch to support subprocess killing for windows
-        if Windows:
-            os.kill(TikaServerProcess.pid, signal.SIGTERM)
-            time.sleep(1)
-        else:
-            try:
-                os.killpg(os.getpgid(TikaServerProcess.pid), signal.SIGTERM)
-            except:
-                log.error("Failed to kill the current server session")
-            time.sleep(1)
-    else:
-        log.error("Server not running, or was already running before")
+    pass
 
 def toFilename(url):
     '''
